@@ -38,11 +38,29 @@ export interface WatchlistItem {
   addedAt: string
 }
 
+/**
+ * Nodo del documento ProseMirror/TipTap.
+ * attrs y marks usan unknown porque sus atributos varían según la extensión activa.
+ */
+export interface TipTapNode {
+  type: string
+  text?: string
+  attrs?: Record<string, unknown>
+  content?: TipTapNode[]
+  marks?: Array<{ type: string; attrs?: Record<string, unknown> }>
+}
+
+/** Documento raíz de TipTap obtenido con editor.getJSON() */
+export interface TipTapDocument {
+  type: 'doc'
+  content: TipTapNode[]
+}
+
 /** Nota enriquecida (TipTap JSON) asociada a una película */
-export interface Note {
+export interface MovieNote {
   id: number
   imdbID: string
-  content: string // JSON serializado de TipTap
+  content: TipTapDocument
   updatedAt: string
 }
 

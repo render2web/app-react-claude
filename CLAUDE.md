@@ -27,6 +27,10 @@ npx tsc --noEmit  # Verifica tipos sin emitir archivos
 
 No hay tests configurados en este proyecto.
 
+
+## Herramientas de Documentación (MCP)
+- **Context7**: Utiliza siempre `query-docs` para verificar sintaxis de librerías externas (React, Tailwind CSS v4, OMDb API) antes de proponer cambios en el código. No asumas conocimientos previos si la librería tiene documentación disponible en este MCP.
+
 ## Environment
 
 Requiere un archivo `.env` en la raíz con:

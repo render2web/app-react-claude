@@ -8,6 +8,9 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- sql.js debe cargarse como script clásico para exponer window.initSqlJs -->
+    <!-- El archivo se copia desde node_modules a public/ mediante el plugin de Vite -->
+    <script src="/sql-wasm.js"></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
